@@ -2,146 +2,159 @@
 
 import { useEffect, useRef } from "react";
 
+type Ember = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  r: number;
+  alpha: number;
+  hot: boolean;
+  phase: number;
+};
+
 /**
- * Interactive particle-network background for the light theme.
- * Subtle indigo dots + connecting lines, a cursor "spotlight" glow, and gentle
- * attraction toward the pointer. Fixed full-screen, behind all content.
- * Respects prefers-reduced-motion and pauses when the tab is hidden.
+ * Cinematic obsidian + crimson/amber ember atmosphere.
+ * Replaces the light particle field with drifting embers, volumetric crimson
+ * core glow, pointer parallax, and a subtle film-grain overlay.
  */
 export default function FuturisticBackground() {
-  const ref = useRef<HTMLCanvasElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const canvas = ref.current;
+    const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const ACCENT = "79, 70, 229"; // indigo-600
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let width = 0;
+    let height = 0;
+    let rafId = 0;
+    let tick = 0;
+    const pointer = { x: 0.5, y: 0.45, tx: 0.5, ty: 0.45 };
 
-    let w = 0;
-    let h = 0;
+    const embers: Ember[] = [];
+
     const resize = () => {
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      canvas.style.width = w + "px";
-      canvas.style.height = h + "px";
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    resize();
 
-    const COUNT = Math.min(75, Math.max(28, Math.floor((w * h) / 22000)));
-    const pts = Array.from({ length: COUNT }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: (Math.random() - 0.5) * 0.35,
-    }));
-
-    const mouse = { x: w / 2, y: h / 2, active: false };
-    const onMove = (e: MouseEvent) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-      mouse.active = true;
+      const targetCount = Math.min(55, Math.max(24, Math.floor((width * height) / 28000)));
+      embers.length = 0;
+      for (let i = 0; i < targetCount; i++) {
+        embers.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -(0.18 + Math.random() * 0.55),
+          r: 0.8 + Math.random() * 2.1,
+          alpha: 0.2 + Math.random() * 0.65,
+          hot: Math.random() > 0.35,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
     };
-    const onLeave = () => {
-      mouse.active = false;
-    };
-    window.addEventListener("mousemove", onMove);
-    window.addEventListener("mouseout", onLeave);
 
-    let raf = 0;
-    let running = !reduced;
+    const onPointerMove = (e: PointerEvent) => {
+      pointer.tx = e.clientX / Math.max(1, width);
+      pointer.ty = e.clientY / Math.max(1, height);
+    };
 
     const draw = () => {
-      ctx.clearRect(0, 0, w, h);
+      tick += 0.016;
+      pointer.x += (pointer.tx - pointer.x) * 0.04;
+      pointer.y += (pointer.ty - pointer.y) * 0.04;
 
-      // cursor spotlight
-      if (mouse.active) {
-        const g = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 280);
-        g.addColorStop(0, `rgba(${ACCENT}, 0.10)`);
-        g.addColorStop(1, `rgba(${ACCENT}, 0)`);
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, w, h);
-      }
+      ctx.clearRect(0, 0, width, height);
 
-      for (const p of pts) {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx *= -1;
-        if (p.y < 0 || p.y > h) p.vy *= -1;
+      // Subtle volumetric crimson ember glow following pointer gently
+      const gx = width * (0.5 + (pointer.x - 0.5) * 0.16);
+      const gy = height * (0.38 + (pointer.y - 0.5) * 0.14);
+      const grad = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(width, height) * 0.55);
+      grad.addColorStop(0, "rgba(222, 27, 28, 0.14)");
+      grad.addColorStop(0.42, "rgba(140, 18, 18, 0.06)");
+      grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
 
-        if (mouse.active) {
-          const dx = mouse.x - p.x;
-          const dy = mouse.y - p.y;
-          const d = Math.hypot(dx, dy);
-          if (d < 200) {
-            p.x += dx * 0.0009;
-            p.y += dy * 0.0009;
+      // Drifting embers
+      for (let i = 0; i < embers.length; i++) {
+        const e = embers[i];
+        if (!reduceMotion) {
+          e.x += e.vx + Math.sin(tick + e.phase) * 0.15;
+          e.y += e.vy;
+          if (e.y < -12) {
+            e.y = height + 12;
+            e.x = Math.random() * width;
           }
+          if (e.x < -12) e.x = width + 12;
+          if (e.x > width + 12) e.x = -12;
         }
 
+        const flicker = 0.72 + 0.28 * Math.sin(tick * 2.3 + e.phase);
+        const a = e.alpha * flicker;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 1.5, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${ACCENT}, 0.5)`;
+        ctx.arc(e.x, e.y, e.r * 2.2, 0, Math.PI * 2);
+        ctx.fillStyle = e.hot
+          ? `rgba(255, 160, 60, ${a * 0.22})`
+          : `rgba(222, 27, 28, ${a * 0.22})`;
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+        ctx.fillStyle = e.hot
+          ? `rgba(255, 160, 60, ${a})`
+          : `rgba(222, 27, 28, ${a})`;
         ctx.fill();
       }
 
-      for (let i = 0; i < pts.length; i++) {
-        const a = pts[i];
-        for (let j = i + 1; j < pts.length; j++) {
-          const b = pts[j];
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 130) {
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(${ACCENT}, ${0.13 * (1 - d / 130)})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-        }
-        if (mouse.active) {
-          const dm = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-          if (dm < 180) {
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = `rgba(${ACCENT}, ${0.2 * (1 - dm / 180)})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-        }
+      // Vignette edges
+      const vig = ctx.createRadialGradient(
+        width * 0.5,
+        height * 0.5,
+        Math.min(width, height) * 0.25,
+        width * 0.5,
+        height * 0.5,
+        Math.max(width, height) * 0.85
+      );
+      vig.addColorStop(0, "rgba(0,0,0,0)");
+      vig.addColorStop(1, "rgba(0,0,0,0.68)");
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, width, height);
+
+      if (!reduceMotion) {
+        rafId = requestAnimationFrame(draw);
       }
-
-      if (running) raf = requestAnimationFrame(draw);
     };
 
-    draw(); // at least one frame (also the only frame when reduced-motion)
+    resize();
+    draw();
 
-    const onResize = () => resize();
-    window.addEventListener("resize", onResize);
-
-    const onVis = () => {
-      running = document.visibilityState === "visible" && !reduced;
-      if (running) raf = requestAnimationFrame(draw);
-      else cancelAnimationFrame(raf);
-    };
-    document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("resize", resize);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
 
     return () => {
-      running = false;
-      cancelAnimationFrame(raf);
-      window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("mouseout", onLeave);
-      window.removeEventListener("resize", onResize);
-      document.removeEventListener("visibilitychange", onVis);
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", resize);
+      window.removeEventListener("pointermove", onPointerMove);
     };
   }, []);
 
-  return <canvas ref={ref} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10" />;
+  return (
+    <>
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0"
+      />
+      <div className="film-grain" aria-hidden="true" />
+    </>
+  );
 }

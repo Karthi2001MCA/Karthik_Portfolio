@@ -1,67 +1,102 @@
-import { Mail, Phone, MapPin, GraduationCap } from "lucide-react";
+import { FileText, GraduationCap, Mail, MapPin, Phone } from "lucide-react";
+import { profile } from "@/content/profile";
+import { asset } from "@/lib/asset";
 import Reveal from "./Reveal";
 import SectionTitle from "./SectionTitle";
-import { profile } from "@/content/profile";
 
 export default function About() {
-  const facts = [
-    { icon: Mail, label: "Email", value: profile.email },
-    { icon: Phone, label: "Phone", value: profile.phone },
-    { icon: MapPin, label: "Location", value: profile.location },
-    { icon: GraduationCap, label: "Degree", value: profile.degree },
-  ];
-
-  const stats = [
-    { value: "2", label: "Internships" },
-    { value: "4+", label: "ML Projects" },
-    { value: "MCA", label: "Postgraduate" },
-  ];
-
   return (
-    <section id="about" className="px-6 py-24 md:px-10 md:py-28">
-      <div className="mx-auto max-w-6xl">
-        <SectionTitle eyebrow="About" subtitle="Turning data into decisions.">
-          A bit about me
+    <section id="about" className="relative py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <SectionTitle
+          eyebrow="Dossier · Profile"
+          subtitle="Models · Pipelines · Systems · Impact"
+        >
+          About Me
         </SectionTitle>
 
-        <div className="grid gap-8 lg:grid-cols-[1.3fr_1fr]">
-          <Reveal>
-            <div className="card h-full p-8">
-              <h3 className="text-xl font-bold">Aspiring AI Engineer from Kerala, India</h3>
-              <p className="mt-4 leading-relaxed text-muted">{profile.about}</p>
-
-              <div className="mt-7 grid gap-4 sm:grid-cols-2">
-                {facts.map((f) => (
-                  <div key={f.label} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
-                      <f.icon size={17} />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="text-xs font-semibold uppercase tracking-wide text-muted">
-                        {f.label}
-                      </div>
-                      <div className="truncate text-sm font-medium text-ink">{f.value}</div>
-                    </div>
-                  </div>
-                ))}
+        <Reveal>
+          <div className="card grid items-center gap-10 p-7 sm:p-10 lg:grid-cols-[0.8fr_1.2fr]">
+            <div className="relative mx-auto w-full max-w-xs overflow-hidden rounded-xl border border-white/10 bg-black">
+              <img
+                src={asset(profile.profileImage)}
+                alt={profile.name}
+                className="aspect-[4/5] w-full object-cover object-top contrast-110 saturate-90"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between font-ui text-[10px] tracking-[0.26em] text-[var(--amber)] uppercase">
+                <span>• Karthik Babu •</span>
+                <span className="text-[var(--ink)]">MCA</span>
               </div>
             </div>
-          </Reveal>
 
-          <Reveal delay={0.1}>
-            <div className="grid h-full grid-cols-3 gap-4 lg:grid-cols-1">
-              {stats.map((s) => (
-                <div
-                  key={s.label}
-                  className="card flex flex-col items-center justify-center p-6 text-center lg:flex-1"
-                >
-                  <div className="text-3xl font-extrabold text-accent">{s.value}</div>
-                  <div className="mt-1 text-sm text-muted">{s.label}</div>
+            <div>
+              <p className="font-ui text-[11px] tracking-[0.34em] text-[var(--amber)] uppercase">
+                AI Engineer &amp; Data Scientist from {profile.location}
+              </p>
+              <h3 className="mt-2 font-editorial text-2xl text-[var(--cream)] sm:text-3xl">
+                Turning raw data &amp; visual streams into real-world intelligence.
+              </h3>
+              <p className="mt-4 text-base leading-relaxed text-[var(--color-body)]">
+                {profile.about}
+              </p>
+
+              <dl className="mt-7 grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-2">
+                <div className="flex items-start gap-3">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ink)]" />
+                  <div>
+                    <dt className="font-ui text-[10px] tracking-[0.28em] text-[var(--dim)] uppercase">
+                      Email
+                    </dt>
+                    <dd className="text-sm text-[var(--cream)]">{profile.email}</dd>
+                  </div>
                 </div>
-              ))}
+                <div className="flex items-start gap-3">
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ink)]" />
+                  <div>
+                    <dt className="font-ui text-[10px] tracking-[0.28em] text-[var(--dim)] uppercase">
+                      Phone
+                    </dt>
+                    <dd className="text-sm text-[var(--cream)]">{profile.phone}</dd>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ink)]" />
+                  <div>
+                    <dt className="font-ui text-[10px] tracking-[0.28em] text-[var(--dim)] uppercase">
+                      Location
+                    </dt>
+                    <dd className="text-sm text-[var(--cream)]">{profile.location}</dd>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ink)]" />
+                  <div>
+                    <dt className="font-ui text-[10px] tracking-[0.28em] text-[var(--dim)] uppercase">
+                      Degree
+                    </dt>
+                    <dd className="text-sm text-[var(--cream)]">{profile.degree}</dd>
+                  </div>
+                </div>
+              </dl>
+
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a
+                  href={profile.resumeUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-primary"
+                >
+                  <FileText className="h-4 w-4" />
+                  View Resume
+                </a>
+                <a href="#contact" className="btn btn-outline">
+                  Get In Touch
+                </a>
+              </div>
             </div>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

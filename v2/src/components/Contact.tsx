@@ -1,117 +1,148 @@
 "use client";
 
 import { useState } from "react";
-import { Send, Github, Linkedin, Mail, CheckCircle, AlertCircle } from "lucide-react";
+import { Github, Linkedin, Mail, Send } from "lucide-react";
+import { profile } from "@/content/profile";
 import Reveal from "./Reveal";
 import SectionTitle from "./SectionTitle";
-import { profile } from "@/content/profile";
-
-type Status = "idle" | "sending" | "ok" | "error";
-
-// Optional: paste a Formspree form endpoint (https://formspree.io/f/xxxx) to
-// receive messages in-page. While empty, the form opens the visitor's mail
-// client pre-filled — which works on a fully static host like GitHub Pages.
-const FORMSPREE_ENDPOINT = "";
 
 export default function Contact() {
-  const [status, setStatus] = useState<Status>("idle");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form)) as {
-      name: string;
-      email: string;
-      message: string;
-    };
-
-    if (!FORMSPREE_ENDPOINT) {
-      const subject = encodeURIComponent(`Portfolio message from ${data.name}`);
-      const body = encodeURIComponent(`${data.message}\n\n— ${data.name} (${data.email})`);
-      window.location.href = `${profile.socials.email}?subject=${subject}&body=${body}`;
-      setStatus("ok");
-      form.reset();
-      return;
-    }
-
-    setStatus("sending");
-    try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) throw new Error("failed");
-      setStatus("ok");
-      form.reset();
-    } catch {
-      setStatus("error");
-    }
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name || "Visitor"}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\n\n${message}`
+    );
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
   }
 
   return (
-    <section id="contact" className="bg-paper-2/70 px-6 py-24 md:px-10 md:py-28">
-      <div className="mx-auto max-w-6xl">
-        <SectionTitle eyebrow="Contact" subtitle="Have a role or project in mind? Let's talk.">
-          Get in touch
+    <section
+      id="contact"
+      className="relative overflow-hidden border-t border-white/10 bg-gradient-to-b from-[#060505] via-[#120406] to-black py-24"
+    >
+      {/* Finale crimson furnace glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-96 bg-radial from-[#de1b1c]/20 via-transparent to-transparent"
+      />
+
+      <div className="relative z-10 mx-auto max-w-5xl px-5 sm:px-8">
+        <SectionTitle
+          eyebrow="Scene 06 · The Finale"
+          subtitle="Ideas · Models · Pipelines · Real Impact"
+        >
+          Let&apos;s Build Together
         </SectionTitle>
 
-        <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr]">
-          {/* Left: direct details */}
-          <Reveal>
-            <div className="card flex h-full flex-col justify-center gap-6 p-8">
+        <Reveal>
+          <div className="card grid gap-8 p-7 sm:p-10 md:grid-cols-[0.9fr_1.1fr]">
+            <div className="flex flex-col justify-between border-b border-white/10 pb-7 md:border-r md:border-b-0 md:pr-8 md:pb-0">
               <div>
-                <h3 className="text-lg font-bold">Let&apos;s connect</h3>
-                <p className="mt-2 text-sm text-muted">
-                  I&apos;m open to data science and ML roles, internships, and collaborations.
+                <blockquote className="font-editorial text-2xl leading-snug text-[var(--cream)] italic sm:text-3xl">
+                  &ldquo;Good Data Speaks Louder.&rdquo;
+                </blockquote>
+                <p className="mt-4 text-sm leading-relaxed text-[var(--color-body)]">
+                  Open to AI/ML Engineering, Data Science, and Analytics roles or
+                  collaborations. Reach out directly or send a message using the form.
                 </p>
               </div>
-              <a
-                href={profile.socials.email}
-                className="flex items-center gap-3 text-sm font-medium text-ink hover:text-accent"
-              >
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent-soft text-accent">
-                  <Mail size={18} />
-                </span>
-                {profile.email}
-              </a>
-              <div className="flex gap-3">
-                <a href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="icon-btn">
-                  <Linkedin size={18} />
+
+              <div className="mt-8 space-y-3">
+                <a
+                  href={profile.socials.email}
+                  className="flex items-center gap-3 text-sm text-[var(--cream)] transition-colors hover:text-[var(--amber)]"
+                >
+                  <Mail className="h-4 w-4 text-[var(--ink)]" />
+                  {profile.email}
                 </a>
-                <a href={profile.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="icon-btn">
-                  <Github size={18} />
+                <a
+                  href={profile.socials.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-3 text-sm text-[var(--cream)] transition-colors hover:text-[var(--amber)]"
+                >
+                  <Github className="h-4 w-4 text-[var(--ink)]" />
+                  github.com/Karthi2001MCA
+                </a>
+                <a
+                  href={profile.socials.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-3 text-sm text-[var(--cream)] transition-colors hover:text-[var(--amber)]"
+                >
+                  <Linkedin className="h-4 w-4 text-[var(--ink)]" />
+                  linkedin.com/in/karthikbabudatanalyst
                 </a>
               </div>
             </div>
-          </Reveal>
 
-          {/* Right: form */}
-          <Reveal delay={0.1}>
-            <form onSubmit={handleSubmit} className="card flex flex-col gap-4 p-8">
-              <div className="grid gap-4 sm:grid-cols-2">
-                <input name="name" required placeholder="Your name" className="field" />
-                <input name="email" type="email" required placeholder="Your email" className="field" />
+            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              <div>
+                <label
+                  htmlFor="contact-name"
+                  className="mb-1.5 block font-ui text-[10px] tracking-[0.28em] text-[var(--dim)] uppercase"
+                >
+                  Name
+                </label>
+                <input
+                  id="contact-name"
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your name"
+                  className="w-full rounded-xl border border-white/15 bg-black/60 px-4 py-3 text-sm text-[var(--cream)] placeholder:text-[var(--dim)] focus:border-[var(--ink)] focus:outline-none"
+                />
               </div>
-              <textarea name="message" required rows={5} placeholder="Your message" className="field resize-none" />
-              <button type="submit" disabled={status === "sending"} className="btn btn-primary w-full disabled:opacity-60">
-                {status === "sending" ? "Sending..." : "Send Message"}
-                <Send size={17} />
-              </button>
 
-              {status === "ok" && (
-                <p className="flex items-center gap-2 text-sm text-emerald-600">
-                  <CheckCircle size={16} /> Thanks! Your email draft is ready to send.
-                </p>
-              )}
-              {status === "error" && (
-                <p className="flex items-center gap-2 text-sm text-red-600">
-                  <AlertCircle size={16} /> Something went wrong — email me directly above.
-                </p>
-              )}
+              <div>
+                <label
+                  htmlFor="contact-email"
+                  className="mb-1.5 block font-ui text-[10px] tracking-[0.28em] text-[var(--dim)] uppercase"
+                >
+                  Email
+                </label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="w-full rounded-xl border border-white/15 bg-black/60 px-4 py-3 text-sm text-[var(--cream)] placeholder:text-[var(--dim)] focus:border-[var(--ink)] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-msg"
+                  className="mb-1.5 block font-ui text-[10px] tracking-[0.28em] text-[var(--dim)] uppercase"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="contact-msg"
+                  rows={4}
+                  required
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Tell me about your project or opportunity..."
+                  className="w-full rounded-xl border border-white/15 bg-black/60 px-4 py-3 text-sm text-[var(--cream)] placeholder:text-[var(--dim)] focus:border-[var(--ink)] focus:outline-none"
+                />
+              </div>
+
+              <button type="submit" className="btn btn-primary mt-2 w-full justify-center">
+                Send Message
+                <Send className="h-4 w-4" />
+              </button>
             </form>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

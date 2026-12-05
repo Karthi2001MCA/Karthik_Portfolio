@@ -18,6 +18,22 @@ export type Project = {
   };
 };
 
+export type RepoCategory =
+  | "AI & ML"
+  | "Data Analytics"
+  | "Full-Stack & APIs"
+  | "Academic & CS";
+
+export type GitHubRepo = {
+  name: string;
+  title: string;
+  description: string;
+  url: string;
+  language: string;
+  category: RepoCategory;
+  updatedAt: string;
+};
+
 export const projects: Project[] = [
   {
     slug: "sakshi-ai",
@@ -132,5 +148,201 @@ export const projects: Project[] = [
       outcome:
         "Accurate AQI predictions plus an interpretable ranking of pollutants to support environmental monitoring decisions.",
     },
+  },
+];
+
+/**
+ * Complete catalog of public repositories on https://github.com/Karthi2001MCA
+ */
+export const githubRepos: GitHubRepo[] = [
+  {
+    name: "spendwise-expense-tracker",
+    title: "SpendWise Expense Tracker",
+    description:
+      "A full-stack personal expense management application built using Python, Flask, SQLite, HTML, CSS and Vanilla JavaScript.",
+    url: "https://github.com/Karthi2001MCA/spendwise-expense-tracker",
+    language: "Python",
+    category: "Full-Stack & APIs",
+    updatedAt: "2026",
+  },
+  {
+    name: "fin-sight-ai",
+    title: "FinSight AI",
+    description:
+      "AI-driven financial insights and intelligent analytics application built with Python.",
+    url: "https://github.com/Karthi2001MCA/fin-sight-ai",
+    language: "Python",
+    category: "AI & ML",
+    updatedAt: "2026",
+  },
+  {
+    name: "task-management-api",
+    title: "Task Management REST API",
+    description:
+      "Task Management REST API built with FastAPI, PostgreSQL and Docker.",
+    url: "https://github.com/Karthi2001MCA/task-management-api",
+    language: "Python",
+    category: "Full-Stack & APIs",
+    updatedAt: "2026",
+  },
+  {
+    name: "Cold-Chain_Logistics_AI-FDE-Project",
+    title: "Cold-Chain Logistics AI",
+    description:
+      "AI Forward-Deployed Engineering project focused on cold-chain logistics monitoring and predictive analytics.",
+    url: "https://github.com/Karthi2001MCA/Cold-Chain_Logistics_AI-FDE-Project",
+    language: "Python",
+    category: "AI & ML",
+    updatedAt: "2026",
+  },
+  {
+    name: "TEXT-TO-SQL",
+    title: "Text-to-SQL Analytics",
+    description:
+      "Natural-language to SQL analytics pipeline examining Year-over-Year (YoY) sales growth by country.",
+    url: "https://github.com/Karthi2001MCA/TEXT-TO-SQL",
+    language: "Python",
+    category: "AI & ML",
+    updatedAt: "2026",
+  },
+  {
+    name: "AI-NEWS-AGGREGATOR",
+    title: "AI News Aggregator",
+    description:
+      "Automated AI news aggregation and curation workflow for tracking emerging AI updates.",
+    url: "https://github.com/Karthi2001MCA/AI-NEWS-AGGREGATOR",
+    language: "Python",
+    category: "AI & ML",
+    updatedAt: "2026",
+  },
+  {
+    name: "ai-study-buddy",
+    title: "AI Study Buddy",
+    description:
+      "AI-powered study companion designed to assist with interactive learning and concept revision.",
+    url: "https://github.com/Karthi2001MCA/ai-study-buddy",
+    language: "Python",
+    category: "AI & ML",
+    updatedAt: "2026",
+  },
+  {
+    name: "Regional-Sales-Analysis-Python-Sql-Power-Bi-",
+    title: "Regional Sales Analysis",
+    description:
+      "End-to-end Regional Sales Analysis combining Python data cleaning, SQL querying, and Power BI dashboards.",
+    url: "https://github.com/Karthi2001MCA/Regional-Sales-Analysis-Python-Sql-Power-Bi-",
+    language: "Jupyter Notebook",
+    category: "Data Analytics",
+    updatedAt: "2026",
+  },
+  {
+    name: "Customer_Behavior_Analysis",
+    title: "Customer Behavior Analysis",
+    description:
+      "Data analytics project showcasing customer behavior analysis using Python, SQL, and Power BI.",
+    url: "https://github.com/Karthi2001MCA/Customer_Behavior_Analysis",
+    language: "Jupyter Notebook",
+    category: "Data Analytics",
+    updatedAt: "2026",
+  },
+  {
+    name: "Karthik_Portfolio",
+    title: "Karthik Portfolio",
+    description:
+      "Personal portfolio website built with Next.js, TypeScript, Tailwind CSS, Framer Motion, and TensorFlow.js.",
+    url: "https://github.com/Karthi2001MCA/Karthik_Portfolio",
+    language: "TypeScript",
+    category: "Full-Stack & APIs",
+    updatedAt: "2026",
+  },
+  {
+    name: "Karthi2001MCA",
+    title: "GitHub Profile (Karthi2001MCA)",
+    description:
+      "Profile README and overview for Karthik Babu — Aspiring Data Scientist & MCA Graduate.",
+    url: "https://github.com/Karthi2001MCA/Karthi2001MCA",
+    language: "Markdown",
+    category: "Academic & CS",
+    updatedAt: "2026",
+  },
+  {
+    name: "MAIN-PROJECT",
+    title: "MCA Main Project",
+    description:
+      "Postgraduate MCA main capstone web application project.",
+    url: "https://github.com/Karthi2001MCA/MAIN-PROJECT",
+    language: "HTML",
+    category: "Full-Stack & APIs",
+    updatedAt: "2024",
+  },
+  {
+    name: "MINI_PROJECT",
+    title: "MCA Mini Project",
+    description:
+      "Postgraduate MCA mini web application project.",
+    url: "https://github.com/Karthi2001MCA/MINI_PROJECT",
+    language: "HTML",
+    category: "Full-Stack & APIs",
+    updatedAt: "2024",
+  },
+  {
+    name: "NETWORK-LAB",
+    title: "Network Lab",
+    description:
+      "Computer Networks laboratory programs and shell scripting exercises.",
+    url: "https://github.com/Karthi2001MCA/NETWORK-LAB",
+    language: "Shell",
+    category: "Academic & CS",
+    updatedAt: "2023",
+  },
+  {
+    name: "ADBMS",
+    title: "Advanced DBMS",
+    description:
+      "Advanced Database Management Systems coursework and SQL/PLSQL implementations.",
+    url: "https://github.com/Karthi2001MCA/ADBMS",
+    language: "SQL",
+    category: "Data Analytics",
+    updatedAt: "2023",
+  },
+  {
+    name: "JAVA",
+    title: "Java Programming Lab",
+    description:
+      "Object-oriented programming, data handling, and Java coursework.",
+    url: "https://github.com/Karthi2001MCA/JAVA",
+    language: "Java",
+    category: "Academic & CS",
+    updatedAt: "2023",
+  },
+  {
+    name: "WEB-PROGRAMMING",
+    title: "Web Programming Lab",
+    description:
+      "Core web technologies, responsive layouts, and interactive frontend exercises.",
+    url: "https://github.com/Karthi2001MCA/WEB-PROGRAMMING",
+    language: "HTML",
+    category: "Academic & CS",
+    updatedAt: "2023",
+  },
+  {
+    name: "PYTHON",
+    title: "Python Foundations",
+    description:
+      "Python programming exercises, algorithms, and scripting fundamentals.",
+    url: "https://github.com/Karthi2001MCA/PYTHON",
+    language: "Python",
+    category: "Academic & CS",
+    updatedAt: "2023",
+  },
+  {
+    name: "DATA-STRUCTURE",
+    title: "Data Structures in C",
+    description:
+      "Foundational data structures and algorithms implemented in C.",
+    url: "https://github.com/Karthi2001MCA/DATA-STRUCTURE",
+    language: "C",
+    category: "Academic & CS",
+    updatedAt: "2023",
   },
 ];

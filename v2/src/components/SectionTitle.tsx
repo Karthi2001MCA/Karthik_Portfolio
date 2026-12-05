@@ -10,10 +10,22 @@ export default function SectionTitle({
   subtitle?: string;
 }) {
   return (
-    <Reveal className="mx-auto mb-14 max-w-2xl text-center">
-      {eyebrow && <span className="eyebrow mb-3">{eyebrow}</span>}
-      <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl">{children}</h2>
-      {subtitle && <p className="mt-4 text-base text-muted md:text-lg">{subtitle}</p>}
+    <Reveal className="mx-auto mb-14 max-w-3xl text-center">
+      {eyebrow && (
+        <span className="eyebrow mb-3 justify-center">
+          <span className="h-px w-5 bg-[var(--ink)]" />
+          {eyebrow}
+          <span className="h-px w-5 bg-[var(--ink)]" />
+        </span>
+      )}
+      <h2 className="font-editorial text-3xl font-normal tracking-[0.14em] text-[var(--cream)] uppercase sm:text-4xl md:text-5xl">
+        {children}
+      </h2>
+      {subtitle && (
+        <p className="mt-4 font-ui text-xs tracking-[0.26em] text-[var(--dim)] uppercase sm:text-sm">
+          {subtitle}
+        </p>
+      )}
     </Reveal>
   );
 }

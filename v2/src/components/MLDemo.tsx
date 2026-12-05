@@ -53,24 +53,24 @@ export default function MLDemo() {
   }
 
   return (
-    <section id="demo" className="px-6 py-24 md:px-10 md:py-28">
+    <section id="demo" className="px-5 py-24 sm:px-8">
       <div className="mx-auto max-w-6xl">
         <SectionTitle
-          eyebrow="Live Demo"
-          subtitle="A real MobileNet v2 model running 100% in your browser with TensorFlow.js — no server, no upload."
+          eyebrow="Interactive Lab · TensorFlow.js"
+          subtitle="MobileNet v2 running 100% client-side in your browser"
         >
-          Try a model in your browser
+          Live Vision Model
         </SectionTitle>
 
         <Reveal>
-          <div className="card mx-auto grid max-w-4xl gap-8 p-8 md:grid-cols-2">
+          <div className="card mx-auto grid max-w-4xl gap-8 p-7 sm:p-9 md:grid-cols-2">
             <div className="flex flex-col gap-4">
               <label className="btn btn-outline w-fit cursor-pointer">
-                <Upload size={18} /> Choose Image
+                <Upload size={16} /> Choose Image
                 <input type="file" accept="image/*" onChange={onFile} className="hidden" />
               </label>
 
-              <div className="flex aspect-square items-center justify-center overflow-hidden rounded-xl border border-line bg-paper-2">
+              <div className="flex aspect-square items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-black/70">
                 {imageUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -81,35 +81,41 @@ export default function MLDemo() {
                     className="h-full w-full object-contain"
                   />
                 ) : (
-                  <span className="px-6 text-center text-sm text-muted">No image selected</span>
+                  <span className="px-6 text-center font-ui text-xs tracking-[0.24em] text-[var(--dim)] uppercase">
+                    No image selected
+                  </span>
                 )}
               </div>
 
               <button
                 onClick={classify}
                 disabled={!imageUrl || loading}
-                className="btn btn-primary justify-center disabled:opacity-50"
+                className="btn btn-primary justify-center disabled:opacity-45"
               >
-                {loading ? <Loader2 className="animate-spin" size={18} /> : <Cpu size={18} />}
-                {loading ? "Working…" : "Classify"}
+                {loading ? <Loader2 className="animate-spin" size={16} /> : <Cpu size={16} />}
+                {loading ? "Working…" : "Classify Image"}
               </button>
             </div>
 
             <div className="flex flex-col">
-              <h3 className="mb-2 text-base font-bold">Predictions</h3>
-              <p className="mb-5 text-sm text-muted">{status}</p>
+              <h3 className="font-ui text-sm tracking-[0.26em] text-[var(--amber)] uppercase">
+                Predictions
+              </h3>
+              <p className="mt-2 mb-5 text-sm text-[var(--dim)]">{status}</p>
               <div className="flex flex-col gap-4">
                 {predictions.map((p) => (
                   <div key={p.className}>
-                    <div className="mb-1 flex justify-between text-sm">
-                      <span className="font-medium capitalize text-ink">{p.className}</span>
-                      <span className="font-semibold text-accent">
+                    <div className="mb-1.5 flex justify-between text-sm">
+                      <span className="font-medium capitalize text-[var(--cream)]">
+                        {p.className}
+                      </span>
+                      <span className="font-semibold text-[var(--amber)]">
                         {(p.probability * 100).toFixed(1)}%
                       </span>
                     </div>
-                    <div className="h-2 overflow-hidden rounded-full bg-paper-3">
+                    <div className="h-2 overflow-hidden rounded-full bg-white/10">
                       <div
-                        className="h-full rounded-full bg-accent"
+                        className="h-full rounded-full bg-gradient-to-r from-[var(--ink)] to-[var(--amber)]"
                         style={{ width: `${p.probability * 100}%` }}
                       />
                     </div>

@@ -1,35 +1,47 @@
-import { Github, Linkedin, Mail } from "lucide-react";
 import { profile } from "@/content/profile";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-paper-2">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-6 py-12 md:flex-row md:justify-between">
-        <div className="text-center md:text-left">
-          <a href="#home" className="text-lg font-extrabold tracking-tight text-ink">
-            Karthik Babu<span className="text-accent">.</span>
-          </a>
-          <p className="mt-1 text-sm text-muted">
-            AI &amp; Data Scientist · {profile.location}
-          </p>
-        </div>
-
-        <div className="flex gap-3">
-          <a href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="icon-btn">
-            <Linkedin size={18} />
-          </a>
-          <a href={profile.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="icon-btn">
-            <Github size={18} />
-          </a>
-          <a href={profile.socials.email} aria-label="Email" className="icon-btn">
-            <Mail size={18} />
-          </a>
-        </div>
-      </div>
-      <div className="border-t border-line">
-        <p className="mx-auto max-w-6xl px-6 py-5 text-center text-sm text-muted">
-          &copy; {new Date().getFullYear()} Karthik Babu. All rights reserved.
+    <footer className="relative overflow-hidden border-t border-white/10 bg-black py-12">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        {/* Giant poster closing wordmark */}
+        <p
+          aria-hidden="true"
+          className="font-disp mb-8 select-none text-center text-[15vw] leading-[0.84] tracking-tight text-white/[0.04] uppercase sm:text-[11vw]"
+        >
+          KARTHIK BABU
         </p>
+
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
+          <div className="flex items-center gap-6 font-ui text-[11px] tracking-[0.26em] text-[var(--dim)] uppercase">
+            <a
+              href={profile.socials.github}
+              target="_blank"
+              rel="noreferrer"
+              className="transition-colors hover:text-[var(--cream)]"
+            >
+              GitHub
+            </a>
+            <a
+              href={profile.socials.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="transition-colors hover:text-[var(--cream)]"
+            >
+              LinkedIn
+            </a>
+            <a
+              href={profile.socials.email}
+              className="transition-colors hover:text-[var(--cream)]"
+            >
+              Email
+            </a>
+          </div>
+
+          <small className="font-ui text-[11px] tracking-[0.26em] text-[var(--dim)] uppercase">
+            &copy; 2026 Karthik Babu &mdash; All rights reserved
+          </small>
+        </div>
       </div>
     </footer>
   );
